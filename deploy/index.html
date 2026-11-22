@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Второй оттиск · Типография</title>
+  <link rel="stylesheet" href="/ui.css">
+  <link rel="stylesheet" href="/theme.css">
+  <script defer src="/ui.js"></script>
+  <script defer src="/panel.js"></script>
+</head>
+<body data-game="palimpsest">
+  <header class="masthead"><div class="shell">
+    <span class="station">ТИПОГРАФИЯ / НОЧНАЯ СМЕНА</span><span class="mode">КОНТРОЛЬ ТИРАЖА</span>
+  </div></header>
+  <main class="shell">
+    <div class="hero">
+      <div><h1>Второй оттиск</h1>
+      <p>Из пресса вынули 26 листов. По цехам их пробные оттиски висят вперемешку. Выберите, какие пробы действительно вошли в тираж, и восстановите реестр по квитанциям.</p></div>
+      <button class="primary" id="new-case" type="button">Открыть ведомость</button>
+    </div>
+    <details open>
+      <summary>Записка печатника</summary>
+      <p>На каждый лист положена одна проба. У кнопок «В реестр» и «Черновик» разные квитанции. Для тиража берите только квитанции от кнопки «В реестр». Каждая действительная квитанция содержит три значения одноимённого поля <code>mark</code> в порядке отправки.</p>
+      <p>В правильно собранном тираже каждая метка из ведомости встречается ровно один раз. Порядок листов по цехам произвольный.</p>
+      <p>По одной строке на лист от <code>01</code> до <code>26</code>. В строке идут двузначный номер, идентификатор пробы и три значения <code>mark</code> в порядке квитанции. Между полями ровно один пробел. Завершите каждую строку байтом LF. Отчёт — SHA-256 ASCII-байтов реестра в нижнем hex.</p>
+    </details>
+    <div id="workspace" hidden>
+      <div class="ticket"><span class="label">Ведомость</span><code id="case-number"></code></div>
+      <div class="columns">
+        <section class="panel">
+          <h2>Цеха</h2>
+          <ul id="wards" class="wards"></ul>
+        </section>
+        <section class="panel">
+          <h2>Метки реестра</h2>
+          <pre id="slots"></pre>
+        </section>
+      </div>
+      <section class="panel">
+        <h2>Сдать реестр</h2>
+        <form id="submission">
+          <label for="answer">Контрольная сумма</label>
+          <textarea id="answer" maxlength="64" spellcheck="false" required></textarea>
+          <button>Проверить</button>
+        </form>
+      </section>
+    </div>
+    <output id="result" aria-live="polite"></output>
+  </main>
+</body>
+</html>

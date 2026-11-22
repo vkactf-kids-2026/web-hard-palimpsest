@@ -1,0 +1,26 @@
+:root {
+  color-scheme: light;
+  --bg: #ece5d4;
+  --panel: #f8f2e3;
+  --line: #9b8b74;
+  --ink: #282017;
+  --muted: #645644;
+  --accent: #7c321f;
+}
+body { background: linear-gradient(132deg, #d7c5a5, var(--bg) 52%); }
+.hero h1 { font-family: Georgia, serif; }
+.masthead { background: #dfd2b7; }
+button.primary, .button.primary { color: #fff9f0; }
+.wards { margin: .35rem 0 0; padding-left: 1.15rem; }
+#slots { white-space: pre-wrap; }
+.proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 1rem; }
+.proof { background: var(--panel); border: 1px solid var(--line); padding: 1rem; }
+.proof h2 { font: 1.16rem Georgia, serif; margin: 0; }
+.proof h2 code { font-size: 0.85rem; color: var(--muted); }
+.proof form { display: flex; flex-wrap: wrap; align-items: start; gap: .55rem; }
+.proof form input[type="hidden"] { display: none; }
+.proof h2, .proof fieldset, .proof form > label, .proof output { flex-basis: 100%; }
+.proof fieldset { font-size: 0.83rem; margin: 0; padding: 0.3rem; border: 1px solid var(--line); }
+.proof form > label { display: flex; align-items: center; gap: .45rem; }
+.proof output:not(:empty) { margin: .2rem 0; color: var(--accent); }
+output[data-state="error"] { color: #8c281d; }
